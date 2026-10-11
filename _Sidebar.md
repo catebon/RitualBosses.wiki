@@ -1,26 +1,26 @@
-### ⚔️ RitualBosses Wiki
+### RitualBosses Documentation
 
-* 🏠 **[Inicio / Home](Home)**
-* 🕯️ **[Sistema de Rituales (Altares)](Sistema-de-Rituales)**
-  * `pattern` (2D), `layers` (3D), `stack` (1D)
-  * Bloques Fantasma (`/rb ritual`)
-* 👑 **[Configuración de Bosses y MythicMobs](Configuracion-de-Bosses)**
-  * Atributos, Equipo y BossBars
-  * Integración con MythicMobs
-  * Límites, Cooldowns y Drops
-* ⚡ **[Habilidades, Triggers y Targets](Habilidades-Disparadores-y-Objetivos)**
-  * Los 22 Disparadores (`Triggers`)
-  * Los 20 Objetivos (`@targets`)
-* 🔥 **[Lista Completa de Efectos (98)](Lista-Completa-de-Efectos)**
-  * Combate, Salud y Pociones
-  * Movimiento, Spawns y Mundo
-  * Visuales, Flujo y Control
-* 🧮 **[Condiciones y Variables](Condiciones-y-Variables)**
-  * Operadores y Acciones (`%stop%`)
-  * Las 39 Variables y `%var:nombre%`
-* 🛠️ **[Ítems, Comandos, Idiomas y API](Items-Comandos-y-API)**
-  * Ítems Personalizados (`items.yml`)
-  * Comandos y Permisos
-  * API para Desarrolladores
-* 🌑 **[Ejemplo Avanzado: Boss de 3 Fases](Ejemplo-Avanzado-Boss-Multifase)**
-  * Escudo de Súbditos + Resurrección
+* **[Home](Home)**
+* **[Ritual System](Ritual-System)**
+  * 3D Layers, 2D Patterns, 1D Stacks
+  * Ghost Block Preview (`/rb ritual`)
+* **[Boss Configuration & MythicMobs](Boss-Configuration)**
+  * Attributes, Equipment & BossBars
+  * MythicMobs Integration
+  * Limits, Cooldowns & Drops
+* **[Abilities, Triggers & Targets](Abilities-Triggers-and-Targets)**
+  * All 22 Triggers
+  * All 20 Target Selectors
+* **[Effects Reference (98)](Effects-Reference)**
+  * Combat, Health & Potions
+  * Movement, Spawns & World
+  * Visuals, Flow & Boss Control
+* **[Conditions & Variables](Conditions-and-Variables)**
+  * Operators & Actions
+  * All 39 Built-in Variables
+* **[Items, Commands & Developer API](Items-Commands-and-API)**
+  * Custom Items (`items.yml`)
+  * Commands & Permissions
+  * Java API & Bukkit Events
+* **[Advanced Example: 3-Phase Boss](Advanced-Example-Multi-Phase-Boss)**
+  * Minion Shield & Resurrection

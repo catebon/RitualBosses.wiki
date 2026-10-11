@@ -1,6 +1,6 @@
-# 🌑 Ejemplo Avanzado: Boss de 3 Fases con Escudo y Resurrección
+# Advanced Example: 3-Phase Boss with Minion Shield & Resurrection
 
-Este ejemplo completo muestra cómo combinar **altares 3D**, **variables personalizadas (`%var:...%`)**, **escudo de inmunidad mientras viven sus súbditos**, **3 fases con cambio de escala y arma** y **resurrección única al morir (`REVIVE`)**.
+This complete example demonstrates how to combine a **5x5x4 3D altar**, **custom per-boss variables (`%var:...%`)**, **damage immunity while minions are alive**, **3 phases with dynamic scale and weapon swaps**, and a **one-time resurrection (`REVIVE`)**.
 
 ---
 
@@ -9,25 +9,25 @@ Este ejemplo completo muestra cómo combinar **altares 3D**, **variables persona
 ```yaml
 eclipse_cathedral_altar:
   layers:
-    # Capa 0: Suelo (5x5)
+    # Layer 0: Floor (5x5)
     - - "DGGGD"
       - "GTTTG"
       - "GTCTG"
       - "GTTTG"
       - "DGGGD"
-    # Capa 1: Base de los pilares y catalizador central
+    # Layer 1: Corner pillar bases and central catalyst
     - - "O   O"
       - "     "
       - "  S  "
       - "     "
       - "O   O"
-    # Capa 2: Pilares medios y núcleo
+    # Layer 2: Middle pillars and lodestone core
     - - "C   C"
       - "     "
       - "  L  "
       - "     "
       - "C   C"
-    # Capa 3: Faroles de almas en las 4 esquinas
+    # Layer 3: Corner soul lanterns
     - - "A   A"
       - "     "
       - "     "
@@ -57,13 +57,13 @@ eclipse_cathedral_altar:
     - "PLAY_SOUND_OUTLOUD:BLOCK_END_PORTAL_SPAWN:1.5:0.6 @ritual_center"
     - "PARTICLE_SPIRAL:SCULK_SOUL:3.5:5 @ritual_center"
     - "PARTICLE_CIRCLE:PORTAL:4:60 @ritual_center"
-    - "TITLE_FULL:&#5A00FF&lEL ECLIPSE COMIENZA:&7El sello ancestral se ha roto...:10:50:20 @all_players_nearby:50"
+    - "TITLE_FULL:&#5A00FF&lTHE ECLIPSE BEGINS:&7The ancient seal has been broken...:10:50:20 @all_players_nearby:50"
     - "WAIT:20"
     - "LIGHTNING:false @ritual_center"
     - "PARTICLE:SONIC_BOOM:3:0.2 @ritual_center"
     - "PLAY_SOUND_OUTLOUD:ENTITY_WARDEN_ROAR:2.0:0.7 @ritual_center"
     - "SHOCKWAVE:7:4:1.4 @ritual_center"
-    - "MESSAGE:&#8A2BE2&l[Ritual] &f%summoner% &7ha despertado a &#FF0055&lMalakor, Emperador del Eclipse&7! @all_players"
+    - "MESSAGE:&#8A2BE2&l[Ritual] &f%summoner% &7has awakened &#FF0055&lMalakor, Emperor of the Eclipse&7! @all_players"
 ```
 
 ---
@@ -71,7 +71,7 @@ eclipse_cathedral_altar:
 ## 2. Boss (`bosses/eclipse_emperor.yml`)
 
 ```yaml
-name: "&#8A2BE2&lMalakor, Emperador del Eclipse"
+name: "&#8A2BE2&lMalakor, Emperor of the Eclipse"
 type: WITHER_SKELETON
 ritual: eclipse_cathedral_altar
 
@@ -105,16 +105,16 @@ equipment:
 
 bossbar:
   enabled: true
-  title: "&#8A2BE2&lMalakor, Emperador del Eclipse &7[Fase I]"
+  title: "&#8A2BE2&lMalakor, Emperor of the Eclipse &7[Phase I]"
   color: PURPLE
   style: SEGMENTED_20
   visible_radius: 75
   phases:
     2:
-      title: "&#FF6600&lMalakor &8- &#FF2222&lEscudo de Almas &7[Fase II]"
+      title: "&#FF6600&lMalakor &8- &#FF2222&lSoul Shield &7[Phase II]"
       color: YELLOW
     3:
-      title: "&#FF0055&lMalakor, Avatar del Vacío &7[Fase III - ECLIPSE TOTAL]"
+      title: "&#FF0055&lMalakor, Avatar of the Void &7[Phase III - TOTAL ECLIPSE]"
       color: RED
 
 limits:
@@ -156,12 +156,12 @@ drops:
     - "xp add %killer% 10 levels"
 
 messages:
-  on_death: "&#8A2BE2&l[Eclipse] &#FF0055&lMalakor &7ha sido erradicado definitivamente. Mayor daño: &e%top_damager% &8(&c%top_damage_amount% ❤&8)"
+  on_death: "&#8A2BE2&l[Eclipse] &#FF0055&lMalakor &7has been vanquished! Top damage: &e%top_damager% &8(&c%top_damage_amount% HP&8)"
 ```
 
 ---
 
-## 3. Habilidades (`abilities/eclipse_abilities.yml`)
+## 3. Abilities (`abilities/eclipse_abilities.yml`)
 
 ```yaml
 eclipse_init:
@@ -203,7 +203,7 @@ eclipse_shield_immunity:
     - "CANCEL_EVENT @self"
     - "PARTICLE:SOUL_FIRE_FLAME:20:0.6 @self"
     - "PLAY_SOUND:BLOCK_RESPAWN_ANCHOR_DEPLETE:1.5:1.0 @attacker"
-    - "ACTION_BAR:&#FF5555&l¡ESCUDO ACTIVO! &7Mata primero a los &eGuardianes del Eclipse&7. @attacker"
+    - "ACTION_BAR:&#FF5555&lSHIELD ACTIVE! &7Defeat the &eEclipse Guardians &7first. @attacker"
 
 eclipse_gravity_collapse:
   trigger: TIMER
@@ -214,7 +214,7 @@ eclipse_gravity_collapse:
   effects:
     - "SET_AI:false @self"
     - "PLAY_SOUND_OUTLOUD:BLOCK_BEACON_DEACTIVATE:1.0:1.5 @self"
-    - "TITLE_FULL:&5&l¡SINGULARIDAD!:&d¡Aléjate de Malakor!:5:30:10 @all_players_nearby:20"
+    - "TITLE_FULL:&5&lSINGULARITY:&dMove away from Malakor!:5:30:10 @all_players_nearby:20"
     - "REPEAT:3:10:PULL_CLOSER:0.9 @nearby_players:20"
     - "REPEAT:3:10:PARTICLE_CIRCLE:PORTAL:6:40 @self"
     - "WAIT:35"
@@ -275,7 +275,7 @@ eclipse_phase_2_setup:
   once: true
   effects:
     - "SET_VARIABLE:shield_active:1 @self"
-    - "TITLE_FULL:&#FFAA00&lFASE II - ESCUDO DE ALMAS:&eElimina a los Guardianes para dañar a Malakor:10:60:20 @all_players_nearby:40"
+    - "TITLE_FULL:&#FFAA00&lPHASE II - SOUL SHIELD:&eSlay the Guardians to break Malakor's barrier:10:60:20 @all_players_nearby:40"
     - "SPAWN_MINIONS:WITHER_SKELETON:4:60 @self"
     - "SET_BLOCKS_RADIUS:SCULK:7:200 @self"
 
@@ -285,7 +285,7 @@ eclipse_minions_broken:
     - "SET_VARIABLE:shield_active:0 @self"
     - "PLAY_SOUND_OUTLOUD:ITEM_TOTEM_USE:0.8:1.5 @self"
     - "PARTICLE:TOTEM_OF_UNDYING:60:1.2 @self"
-    - "MESSAGE:&#55FF55&l[!] &a¡El Escudo de Almas de Malakor se ha roto! @all_players_nearby:40"
+    - "MESSAGE:&#55FF55&l[!] &aMalakor's Soul Shield has shattered! @all_players_nearby:40"
     - "REMOVE_HEALTH:50 @self"
 
 eclipse_enter_phase_3:
@@ -301,11 +301,11 @@ eclipse_phase_3_setup:
   once: true
   effects:
     - "SET_VARIABLE:shield_active:0 @self"
-    - "SET_NAME:&#FF0055&lMalakor, Avatar del Vacío @self"
+    - "SET_NAME:&#FF0055&lMalakor, Avatar of the Void @self"
     - "SET_SCALE:1.6 @self"
     - "SET_SPEED:0.36 @self"
     - "EQUIP:MAIN_HAND:NETHERITE_AXE @self"
-    - "TITLE_FULL:&#FF0055&lFASE III - ECLIPSE TOTAL:&cMalakor ha liberado su forma verdadera:10:60:20 @all_players_nearby:50"
+    - "TITLE_FULL:&#FF0055&lPHASE III - TOTAL ECLIPSE:&cMalakor has unleashed his true form:10:60:20 @all_players_nearby:50"
     - "SHOCKWAVE:12:12:2.0 @self"
     - "FIRE_RING:8 @self"
 
@@ -332,31 +332,31 @@ eclipse_undying_revive:
     - "INVINCIBLE:60 @self"
     - "PLAY_SOUND_OUTLOUD:ITEM_TOTEM_USE:0.6:2.0 @self"
     - "PARTICLE:TOTEM_OF_UNDYING:100:1.5 @self"
-    - "TITLE_FULL:&#FF0000&l¡NO TAN RÁPIDO!:&7«¡La oscuridad es eterna!» (Malakor ha resucitado):10:60:20 @all_players_nearby:50"
+    - "TITLE_FULL:&#FF0000&lNOT SO FAST:&7Malakor has risen from the void!:10:60:20 @all_players_nearby:50"
     - "SHOCKWAVE:10:15:2.2 @self"
 ```
 
 ---
 
-## 4. Ítems (`items/items.yml`)
+## 4. Custom Items (`items/items.yml`)
 
 ```yaml
 eclipse_sigil:
   material: ECHO_SHARD
-  name: "&#8A2BE2&lSello del Eclipse Eterno"
+  name: "&#8A2BE2&lSigil of the Eternal Eclipse"
   lore:
-    - "&7Una reliquia forjada en el abismo."
-    - "&eClic derecho en la &5Catedral del Eclipse"
-    - "&epara invocar a &#FF0055&lMalakor&e."
+    - "&7An ancient relic forged in the abyss."
+    - "&eRight-click the &5Eclipse Cathedral"
+    - "&eto summon &#FF0055&lMalakor&e."
   glow: true
   custom_model_data: 2001
 
 eclipse_blade:
   material: NETHERITE_SWORD
-  name: "&#FF0055&lFilo del Emperador del Eclipse"
+  name: "&#FF0055&lEdge of the Eclipse Emperor"
   lore:
-    - "&8Arma Mítica de Jefe"
-    - "&7Empapada en la esencia del vacío."
+    - "&8Mythic Boss Weapon"
+    - "&7Steeped in void essence."
   enchantments:
     - "SHARPNESS:6"
     - "FIRE_ASPECT:2"

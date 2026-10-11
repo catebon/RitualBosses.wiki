@@ -1,50 +1,51 @@
-# ⚔️ Bienvenido a la Wiki Oficial de RitualBosses
+# RitualBosses Documentation
 
-**RitualBosses** es un motor de jefes y altares de invocación ligero, modular y de alto rendimiento para servidores de Minecraft **Paper 1.21.x**. Permite crear altares físicos en 1D, 2D o 3D en el mundo para invocar bosses propios o de **MythicMobs**, con un sistema completo de habilidades programables en YAML mediante **Disparadores (Triggers) → Condiciones → Efectos → Objetivos (@targets)**.
+**RitualBosses** is a lightweight, high-performance custom boss and altar summoning engine for **Paper 1.21.x** Minecraft servers. It allows server administrators and content creators to design physical 1D, 2D, and 3D structures in the world that summon custom bosses or **MythicMobs** entities, driven by a declarative YAML ability engine (**Triggers → Conditions → Effects → Targets**).
 
 ---
 
-## 📚 Navegación Rápida
+## Documentation Index
 
-| Sección de la Wiki | Qué encontrarás |
+| Guide | Contents |
 |---|---|
-| 🕯️ **[Sistema de Rituales (Altares)](Sistema-de-Rituales)** | Cómo crear altares separados en `rituals/*.yml` usando `pattern` (2D), `layers` (3D) o `stack` (1D), activadores, efectos de invocación y la guía de bloques fantasma (`/rb ritual`). |
-| 👑 **[Configuración de Bosses y MythicMobs](Configuracion-de-Bosses)** | Cómo configurar `bosses/*.yml`, vincular un ritual (`ritual: nombre`), usar `mythic_mob`, barras de vida multifase, límites, cooldowns y reparto de drops (`TOP_DAMAGE`, `KILLER`, `ALL_PARTICIPANTS`). |
-| ⚡ **[Habilidades, Triggers y Targets](Habilidades-Disparadores-y-Objetivos)** | Estructura de `abilities/*.yml`, tabla completa de los **22 Triggers** y los **20 Selectores de Objetivo (`@target`)**. |
-| 🔥 **[Lista Completa de Efectos (98)](Lista-Completa-de-Efectos)** | Diccionario detallado de los **98 efectos** disponibles (daño, sangrado, ondas expansivas, meteoritos, fases, `WAIT`, `REPEAT`, `REVIVE`, `SPAWN_MYTHIC_MOB`, etc.). |
-| 🧮 **[Condiciones y Variables](Condiciones-y-Variables)** | Cómo usar condiciones matemáticas, chequeos rápidos (`has_permission`, `is_in_region`), las **39 variables integradas** y variables personalizadas (`%var:nombre%`). |
-| 🛠️ **[Ítems, Comandos, Idiomas y API](Items-Comandos-y-API)** | Creación de ítems en `items/*.yml`, lista de comandos y permisos, traducción de mensajes (`lang/*.yml`) y API de Java + Eventos Bukkit. |
-| 🌑 **[Ejemplo Avanzado: Boss de 3 Fases](Ejemplo-Avanzado-Boss-Multifase)** | Configuración lista para copiar y pegar de un boss complejo (**Malakor, Emperador del Eclipse**) con 3 fases, escudo invulnerable mientras viven sus esbirros y resurrección. |
+| **[Ritual System](Ritual-System)** | Defining structures in `rituals/*.yml` using `layers` (3D), `pattern` (2D), or `stack` (1D), activators, summon effects, and the `/rb ritual` ghost-block preview. |
+| **[Boss Configuration & MythicMobs](Boss-Configuration)** | Configuring `bosses/*.yml`, linking rituals (`ritual: <id>`), integrating `mythic_mob`, multi-phase BossBars, limits, cooldowns, and drop distribution (`TOP_DAMAGE`, `KILLER`, `ALL_PARTICIPANTS`). |
+| **[Abilities, Triggers & Targets](Abilities-Triggers-and-Targets)** | Structure of `abilities/*.yml`, complete reference table for all **22 Triggers** and all **20 Target Selectors (`@target`)**. |
+| **[Effects Reference (98)](Effects-Reference)** | Complete syntax, description, and YAML examples for all **98 built-in effects** across 10 categories. |
+| **[Conditions & Variables](Conditions-and-Variables)** | Mathematical conditions, quick checks (`has_permission`, `is_in_region`), all **39 built-in variables**, and custom boss variables (`%var:<name>%`). |
+| **[Items, Commands & Developer API](Items-Commands-and-API)** | Creating custom items in `items/*.yml`, command and permission tables, localization (`lang/*.yml`), and the Java Developer API. |
+| **[Advanced Example: 3-Phase Boss](Advanced-Example-Multi-Phase-Boss)** | Production-ready configuration for a 3-phase boss (**Malakor, Emperor of the Eclipse**) featuring an invulnerable minion shield and one-time resurrection. |
 
 ---
 
-## ✨ Características Principales
+## Core Features
 
-* **Altares y Bosses Desacoplados**: Define tus estructuras físicas en `rituals/*.yml` y asígnalas a cualquier boss en `bosses/*.yml` con `ritual: id_del_ritual`.
-* **Compatibilidad Nativa con MythicMobs**: Invoca bosses de MythicMobs desde un altar de RitualBosses conservando o sobrescribiendo sus estadísticas, o genera esbirros de MythicMobs con `SPAWN_MYTHIC_MOB`.
-* **Guía Visual con Bloques Fantasma (`/rb ritual`)**: Si a un jugador le cuesta armar el altar, el comando proyecta bloques fantasma client-side (`sendBlockChange`) y partículas del material exacto donde faltan piezas, sin alterar el mundo real.
-* **Reconocimiento en 4 Rotaciones (N/S/E/O)**: Los jugadores pueden construir altares 2D y 3D mirando hacia cualquier punto cardinal.
-* **Rendimiento Optimizado (Cero Lag)**:
-  * Los altares solo se verifican al interactuar o colocar el bloque activador (nunca escanea chunks en segundo plano).
-  * Pre-spawn de entidades en un solo paquete de red y remoción de altares sin cascadas de físicas.
-* **Validador Integrado (`/rb validate`)**: Revisa todos tus archivos YAML e informa exactamente el archivo, línea/clave y sugerencia si escribiste mal un material, sonido, partícula, habilidad o ritual.
+* **Decoupled Rituals and Bosses**: Define physical altars independently in `rituals/*.yml` and link them to any boss in `bosses/*.yml` via `ritual: <ritual_id>`.
+* **Native MythicMobs Support**: Summon MythicMobs bosses from RitualBosses altars while preserving or overriding their stats, or spawn MythicMobs minions mid-fight with `SPAWN_MYTHIC_MOB`.
+* **Client-Side Ghost Block Preview (`/rb ritual`)**: Projects client-side ghost blocks (`sendBlockChange`) and block particles showing players exactly which blocks are missing to complete an altar, without modifying real server blocks.
+* **4-Way Horizontal Rotation Detection**: 2D and 3D structures are automatically recognized facing North, South, East, or West.
+* **Zero Background Lag**:
+  * Structures are only checked on player interaction or block placement—never via continuous chunk scanning.
+  * Entities are configured inside Paper's pre-spawn consumer so attributes, scale, and equipment are sent in a single network packet.
+  * Altar consumption bypasses cascading block physics updates.
+* **Configuration Validator (`/rb validate`)**: Audits all YAML files and reports exact file paths, keys, and suggestions for invalid materials, sounds, particles, abilities, or missing translation keys.
 
 ---
 
-## 🚀 Inicio Rápido en 5 Minutos
+## 5-Minute Quick Start
 
-1. Coloca `RitualBosses-1.0.0.jar` en tu carpeta `plugins/` y arranca el servidor.
-2. Se generará la estructura completa en `plugins/RitualBosses/`:
+1. Place `RitualBosses-1.0.0.jar` into your server's `plugins/` folder and start the server.
+2. The plugin generates the default configuration tree inside `plugins/RitualBosses/`:
    ```text
    plugins/RitualBosses/
    ├── config.yml
    ├── rituals/
-   │   └── rituals.yml          # Altares (frost_altar, skeleton_totem, nether_shrine, void_altar)
+   │   └── rituals.yml          # Altars (frost_altar, skeleton_totem, nether_shrine, void_altar)
    ├── bosses/
-   │   ├── frost_golem.yml      # Golem de Hielo (Ritual 2D pattern)
-   │   ├── skeleton_king.yml    # Rey Esqueleto (Ritual 1D stack)
-   │   ├── nether_lord.yml      # Señor del Nether (Ritual 3D layers + colocar último bloque)
-   │   └── end_guardian.yml     # Guardián del End (Ritual 3D layers + ítem personalizado)
+   │   ├── frost_golem.yml      # Iron Golem boss (2D pattern ritual)
+   │   ├── skeleton_king.yml    # Wither Skeleton boss (1D stack ritual)
+   │   ├── nether_lord.yml      # Piglin Brute boss (3D layers + PLACE_LAST_BLOCK)
+   │   └── end_guardian.yml     # Enderman boss (3D layers + custom item activator)
    ├── abilities/
    │   ├── example_combat.yml
    │   ├── example_phases.yml
@@ -55,8 +56,8 @@
        ├── en.yml
        └── es.yml
    ```
-3. Entra al servidor y prueba:
-   * `/rb list` — Ver los bosses cargados.
-   * `/rb ritual end_guardian` — Ver en el mundo los bloques fantasma de cómo se construye su altar.
-   * `/rb give <tu_nombre> void_core` — Darte el ítem activador del Guardián del End.
-   * `/rb spawn frost_golem` — Invocar directamente un boss en tu posición.
+3. Useful in-game commands to test right away:
+   * `/rb list` — List all loaded bosses.
+   * `/rb ritual end_guardian` — Display the altar layout in chat and project ghost blocks in the world.
+   * `/rb give <player> void_core` — Give yourself the custom activator item for the End Guardian.
+   * `/rb spawn frost_golem` — Spawn a boss directly at your location.
